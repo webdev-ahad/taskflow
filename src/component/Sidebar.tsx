@@ -82,13 +82,13 @@ export default function Sidebar({
             onClick={onCloseMobile}
             className={`flex items-center gap-2.5 ${isCollapsed ? 'justify-center' : ''}`}
           >
-            <div className="w-8 h-8 rounded-[9px] bg-[#0B1220] dark:border dark:border-white/15 flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-[12px] bg-[#0B1220] flex items-center justify-center flex-shrink-0">
               <span className="text-[12px] font-bold tracking-tight text-white leading-none">
                 TF
               </span>
             </div>
             {!isCollapsed && (
-              <span className="text-[16px] font-bold text-[#0B1220] dark:text-white tracking-tight">
+              <span className="text-[18px] font-bold text-[#0B1220] dark:text-white tracking-tight">
                 TaskFlow
               </span>
             )}
