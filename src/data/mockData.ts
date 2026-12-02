@@ -20,8 +20,8 @@ function offsetTimestamp(hoursAgo: number): string {
 
 export const defaultCurrentUser: User = {
   id: 'u1',
-  name: 'Ahad Khan',
-  email: 'ahad@taskflow.io',
+  name: 'John Doe',
+  email: 'John@taskflow.io',
   role: 'Product Manager',
   bio: 'Product Manager focused on shipping clean, fast team workflows.',
 };
