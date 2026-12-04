@@ -160,22 +160,18 @@ body {
 
 .animate-fade-in {
   animation: fadeIn 0.2s ease;
-  will-change: opacity;
 }
 
 .animate-fade-in-up {
   animation: fadeInUp 0.2s ease;
-  will-change: transform, opacity;
 }
 
 .animate-scale-in {
   animation: scaleIn 0.2s ease;
-  will-change: transform, opacity;
 }
 
 .animate-toast-in {
   animation: toastIn 0.2s ease;
-  will-change: transform, opacity;
 }
 
 /* ─── Utilities ───────────────────────────────────────────────────── */

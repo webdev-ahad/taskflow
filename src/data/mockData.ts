@@ -21,7 +21,7 @@ function offsetTimestamp(hoursAgo: number): string {
 export const defaultCurrentUser: User = {
   id: 'u1',
   name: 'John Doe',
-  email: 'John@taskflow.io',
+  email: 'john@taskflow.io',
   role: 'Product Manager',
   bio: 'Product Manager focused on shipping clean, fast team workflows.',
 };
@@ -31,8 +31,8 @@ export const defaultCurrentUser: User = {
 export const defaultTeamMembers: TeamMember[] = [
   {
     id: 'u1',
-    name: 'Ahad Khan',
-    email: 'ahad@taskflow.io',
+    name: 'John Doe',
+    email: 'john@taskflow.io',
     role: 'Product Manager',
     department: 'Product',
     projects: ['p1', 'p2', 'p3', 'p4'],
@@ -329,7 +329,7 @@ export const defaultActivities: Activity[] = [
   {
     id: 'a4',
     userId: 'u1',
-    userName: 'Ahad Khan',
+    userName: 'John Doe',
     action: 'completed task',
     target: 'Conduct 8 user discovery interviews',
     project: 'Product Research',

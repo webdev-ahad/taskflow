@@ -29,9 +29,9 @@ import {
 const STORAGE_KEYS = {
   PROJECTS: 'taskflow_projects_v1',
   TASKS: 'taskflow_tasks_v1',
-  TEAM: 'taskflow_team_v1',
-  ACTIVITIES: 'taskflow_activities_v1',
-  USER: 'taskflow_user_v1',
+  TEAM: 'taskflow_team_v2',
+  ACTIVITIES: 'taskflow_activities_v2',
+  USER: 'taskflow_user_v2',
 } as const;
 
 export interface ToastItem {

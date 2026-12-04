@@ -41,6 +41,7 @@ export default function Team() {
   };
 
   return (
+    <>
     <div className="animate-fade-in-up">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
@@ -204,12 +205,14 @@ export default function Team() {
           );
         })}
       </div>
+    </div>
 
       {/* Add Member Modal */}
       <Modal
         isOpen={showInvite}
         onClose={() => setShowInvite(false)}
         title="Add Team Member"
+        size="sm"
       >
         <form onSubmit={handleInviteSubmit} className="space-y-4">
           <div>
@@ -281,6 +284,6 @@ export default function Team() {
           </div>
         </form>
       </Modal>
-    </div>
+    </>
   );
 }

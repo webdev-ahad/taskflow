@@ -63,7 +63,7 @@ export default function Sidebar({
 
       <aside
         className={`
-          fixed top-0 left-0 z-50 h-dvh flex flex-col
+          fixed top-0 left-0 z-40 h-dvh flex flex-col
           bg-[var(--color-sidebar-bg)] border-r border-[var(--color-border)]
           transition-transform duration-200 ease-out
           ${isCollapsed ? 'w-[72px]' : 'w-[256px]'}
@@ -88,7 +88,7 @@ export default function Sidebar({
               </span>
             </div>
             {!isCollapsed && (
-              <span className="text-[18px] font-bold text-[#0B1220] dark:text-white tracking-tight">
+              <span className="text-[18px] font-bold text-[var(--color-text-primary)] tracking-tight">
                 TaskFlow
               </span>
             )}

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import type { ModalProps } from '../types';
 
@@ -16,6 +17,7 @@ export default function Modal({
   size = 'md',
 }: ModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
 
   // Close on Escape
   useEffect(() => {
@@ -45,22 +47,32 @@ export default function Modal({
     if (e.target === overlayRef.current) onClose();
   };
 
-  return (
+  const portalTarget =
+    document.getElementById('modal-root') ?? document.body;
+
+  return createPortal(
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in"
+      role="presentation"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
         className={`
-          w-full ${sizeClasses[size]} bg-[var(--color-surface)] rounded-2xl
+          max-h-[90vh] overflow-y-auto w-full ${sizeClasses[size]} bg-[var(--color-surface)] rounded-2xl
           border border-[var(--color-border)] shadow-xl
           animate-scale-in
         `}
       >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--color-border)]">
-          <h2 className="text-[15px] font-semibold text-[var(--color-text-primary)]">
+          <h2
+            id={titleId}
+            className="text-[15px] font-semibold text-[var(--color-text-primary)]"
+          >
             {title}
           </h2>
           <button
@@ -75,6 +87,7 @@ export default function Modal({
         {/* Body */}
         <div className="px-6 py-5">{children}</div>
       </div>
-    </div>
+    </div>,
+    portalTarget
   );
 }
